@@ -83,8 +83,14 @@ Construct a scatterplot of `hwy` versus `cty` using the `mpg` dataset. What is t
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+ggplot(mpg,aes(x = cty, y = hwy)) + 
+#  geom_point(alpha = 0.25) + don't use both point and jitter together
+  geom_jitter(width = .35, height = .35) +
+  geom_smooth()
 
+```
+## 
 :::
 
 ### Exercise 3
