@@ -71,7 +71,8 @@ There are 3 particularly important components to our template for building a gra
 
 ::: {.callout-tip icon="false"}
 ## Solution
-
+  A geom is the geometrical object that a plot uses to represent the data we input.
+  An aesthetic mapping 
 YOUR SOLUTION HERE
 
 :::

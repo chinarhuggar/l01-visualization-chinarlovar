@@ -23,9 +23,11 @@ glimpse(mpg)
 ## overplotting can be solved with geom_jitter or alpha 
 ## cluster of points use alpha to change transparency
 ## smaller dataset with direct overlapping: use jitter
+
+## cmd shift a can fix spacing issues
 ggplot(mpg,aes(x = cty, y = hwy)) + 
 #  geom_point(alpha = 0.25) + don't use both point and jitter together
-  geom_jitter(width = .25, height = .25) +
+  geom_jitter(width = .35, height = .35) +
   geom_smooth()
 
 # alternate code
@@ -39,8 +41,8 @@ mpg |> # cmd shift m
 ## geoms are "local" levels 
 
 ## adding color 
-ggplot(mpg,aes(x = cty, y = hwy)) + 
-  geom_point(color = "green"") + 
-  geom_smooth() 
+## ggplot(mpg,aes(x = cty, y = hwy)) + 
+##  geom_point(color = "green") + 
+##  geom_smooth() 
 # variables go in aes
 
