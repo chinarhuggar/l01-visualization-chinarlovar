@@ -5,13 +5,17 @@
 library(tidyverse)
 
 tinder_data <- read_csv("data/tinder_data.csv")
-
+#if data doesn't pop up in environment, include in lib by running
 data(mpg) 
 
 glimpse(mpg)
 
 # Exercises ---------------------------------------------------------------
 
+# numeric: int/num quantitative something you can add
+# character: chc/fcy qualitative think "string" word 
+# character: any word/description/string 
+# factor: string with pre-set levels
 
 # Ex 1 
 
@@ -44,5 +48,39 @@ mpg |> # cmd shift m
 ## ggplot(mpg,aes(x = cty, y = hwy)) + 
 ##  geom_point(color = "green") + 
 ##  geom_smooth() 
-# variables go in aes
+# variables go in aes 
 
+#Ex 4 
+
+#shape can only handle discrete variables
+ggplot(mpg, aes(x = cty, y = hwy, shape = displ)) + 
+  geom_jitter()
+
+# alt formatting 
+ggplot(mpg, 
+  aes(x =cty,
+      y= hwy, 
+      shape = cyl
+      )
+  ) +
+  geom_smooth()
+
+
+
+#Case Study
+
+# bar plot of distribution of users who send messages 
+p1 <- tinder_data |> 
+  filter(!is.na(user_gender)) |>
+  ggplot(aes(x = user_gender,
+             fill = messages_sent > 0)) + 
+  geom_bar(position = "fill") + 
+  labs(
+    x = "Gender", 
+    y = "Proportion", 
+    title = "Proportion of Users who Sent Messages, by Gender"
+  ) +
+  theme_bw()
+
+  #set horizontal adjust to .5 to change the title position using theme()
+ggsave("plots/bar_gender_sent.png", plot = p1)

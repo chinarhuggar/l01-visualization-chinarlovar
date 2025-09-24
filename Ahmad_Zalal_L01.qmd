@@ -71,9 +71,8 @@ There are 3 particularly important components to our template for building a gra
 
 ::: {.callout-tip icon="false"}
 ## Solution
-  A geom is the geometrical object that a plot uses to represent the data we input.
-  An aesthetic mapping 
-YOUR SOLUTION HERE
+  A geom is the geometrical object that a plot uses to represent the data we have.
+  An aesthetic mapping is a visual aesthetic of our ggplot; we use them to modify how our data is shown aesthetically.
 
 :::
 
@@ -86,11 +85,12 @@ Construct a scatterplot of `hwy` versus `cty` using the `mpg` dataset. What is t
 
 ```{r}
 ggplot(mpg,aes(x = cty, y = hwy)) + 
-#  geom_point(alpha = 0.25) + don't use both point and jitter together
-  geom_jitter(width = .35, height = .35) +
-  geom_smooth()
+  geom_point()
 
 ```
+
+A problem we have with this plot is it isn't very
+
 ## 
 :::
 
@@ -101,7 +101,10 @@ Construct a scatterplot of `hwy` versus `cty` with the color of the points mappe
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+ggplot(mpg,aes(x = cty, y = hwy, color = drv)) + 
+  geom_point()
+```
 
 :::
 
@@ -110,7 +113,11 @@ Now construct second scatterplot of `hwy` versus `cty`, but this time set the co
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+ggplot(mpg,aes(x = cty, y = hwy)) + 
+  geom_point(color = "purple") +
+  facet_wrap(vars(drv))
+```
 
 :::
 
@@ -130,6 +137,13 @@ Construct a scatterplot of `hwy` vs `cty` with a third numerical variable being 
 
 ::: {.callout-tip icon="false"}
 ## Solution
+```{r}
+#| eval: false 
+#| 
+# map to shape
+# ggplot(mpg, aes(x = cty, y = hwy, shape = displ)) + 
+#   geom_jitter()
+```
 
 YOUR SOLUTION HERE
 
@@ -206,8 +220,16 @@ This dataset was provided by [Swipestats.io](https://www.swipestats.io/).
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+We are going to answer the question in complete sentecnes and use graphics to support our reasoning. @fig-bar1 shows us blah blah blah 
 
+```{r}
+#| label: fig-bar1
+#| fig-cap: This is a caption
+#| echo: false
+
+knitr::include_graphics("plots/bar_gender_sent.png")
+```
+#making plot here
 :::
 
 ## Graduate Challenge
