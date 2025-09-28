@@ -53,9 +53,11 @@ mpg |> # cmd shift m
 #Ex 4 
 
 #shape can only handle discrete variables
-ggplot(mpg, aes(x = cty, y = hwy, shape = displ)) + 
-  geom_jitter()
+ggplot(mpg, aes(x = cty, y = hwy, color = displ)) + 
+  geom_point()
 
+ggplot(mpg, aes(x = cty, y = hwy, size = displ)) + 
+  geom_point()
 # alt formatting 
 ggplot(mpg, 
   aes(x =cty,
@@ -66,6 +68,24 @@ ggplot(mpg,
   geom_smooth()
 
 
+#Ex 5: 
+
+diamonds |>
+ggplot(aes(x=carat)) +
+  geom_histogram(fill = "skyblue",binwidth = .05) +
+  labs(y = NULL, caption = "Source: ggplot2 package") 
+
+#Ex 6: 
+  
+diamonds |>
+  ggplot(aes(x=carat, y = cut)) +
+  geom_jitter()
+
+#Ex 7: 
+
+diamonds |> 
+  ggplot(aes(x=cut, fill = carat > 0.7)) +
+  geom_bar()
 
 #Case Study
 

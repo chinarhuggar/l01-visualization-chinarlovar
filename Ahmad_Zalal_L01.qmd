@@ -25,7 +25,7 @@ citation-location: margin
 
 ## Github Repo Link
 
-[Ahmad GitHub Link](https://github.com/stat301-1-2025-fall/l01-visualization-chinarlovar#)
+[Zalal Ahmad GitHub Link](https://github.com/stat301-1-2025-fall/l01-visualization-chinarlovar#)
 
 :::
 
@@ -108,7 +108,7 @@ ggplot(mpg,aes(x = cty, y = hwy, color = drv)) +
 
 :::
 
-Now construct second scatterplot of `hwy` versus `cty`, but this time set the color of the points to your favorite color^[Try typing `colors()` in the console to get a list of named colors.] and `facet` by `drv`. Read `?facet_wrap` and adjust the `ncol` and `scales` as necessary.
+Now construct a second scatterplot of `hwy` versus `cty`, but this time set the color of the points to your favorite color^[Try typing `colors()` in the console to get a list of named colors.] and `facet` by `drv`. Read `?facet_wrap` and adjust the `ncol` and `scales` as necessary.
 
 ::: {.callout-tip icon="false"}
 ## Solution
@@ -116,7 +116,7 @@ Now construct second scatterplot of `hwy` versus `cty`, but this time set the co
 ```{r}
 ggplot(mpg,aes(x = cty, y = hwy)) + 
   geom_point(color = "purple") +
-  facet_wrap(vars(drv))
+  facet_wrap(vars(drv), nrow = 3, ncol = 3)
 ```
 
 :::
@@ -137,16 +137,22 @@ Construct a scatterplot of `hwy` vs `cty` with a third numerical variable being 
 
 ::: {.callout-tip icon="false"}
 ## Solution
+
 ```{r}
-#| eval: false 
-#| 
 # map to shape
-# ggplot(mpg, aes(x = cty, y = hwy, shape = displ)) + 
-#   geom_jitter()
+ggplot(mpg, aes(x = cty, y = hwy, color = displ)) + 
+  geom_point()
 ```
 
-YOUR SOLUTION HERE
+```{r}
+ggplot(mpg, aes(x = cty, y = hwy, size = displ)) + 
+  geom_point()
+```
 
+```{r}
+ggplot(mpg, aes(x = cty, y = hwy, shape = class)) + 
+  geom_point()
+```
 :::
 
 How do the aesthetics behave differently for categorical versus numerical variables? In other words, which variable types (numeric/categorical) are appropriate to match to which aesthetics (`size`/`shape`/`color`)?
@@ -154,7 +160,7 @@ How do the aesthetics behave differently for categorical versus numerical variab
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+For categorical variables, you can use shape because you do not need to represent a continuous range of values, just only a select few that are categories, as the name suggests. These are different classes of our data, which have no data between them, i.e. no gradual change between the classes. For numerical, you can use color and size as these can represent a gradient/gradual change. Any color has a gradient from its lightest hue to its darkest shade, so a color can use a gradual change between its shades to represent the change of data regarding a specific numerical variable.
 
 :::
 
@@ -165,7 +171,12 @@ Construct a histogram of the `carat` variable in the `diamonds` dataset. Adjust 
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+diamonds |>
+ggplot(aes(x=carat)) +
+  geom_histogram(fill = "skyblue",binwidth = .05) +
+  labs(y = NULL, caption = "Source: ggplot2 package") 
+```
 
 :::
 
@@ -176,7 +187,17 @@ Construct 2 appropriate graphics to show the relationship between `carat` and `c
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+ggplot(diamonds, aes(x = cut, y = carat)) +
+  geom_boxplot(fill = "skyblue", alpha = 0.7) +
+  labs(title = "Carat by Cut", subtitle = "(Box)", x = "Cut", y = "Carat")
+```
+
+```{r}
+ggplot(diamonds, aes(x = cut, y = carat)) +
+  geom_jitter(color = "indianred2", width = .2) +
+  labs(title = "Carat by Cut", subtitle = "(Jitter)", x = "Cut", y = "Carat")
+```
 
 :::
 
@@ -198,8 +219,7 @@ When would you use `facet_grid()` versus `facet_wrap()`? When using `facet_grid(
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
-
+You would use facet_grid() when you want to compare the combinations of two categorical variables and you would use facet_wrap() when you don't want the empty grid plots to be shown.
 :::
 
 ## Case Study
