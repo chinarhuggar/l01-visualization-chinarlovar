@@ -19,6 +19,11 @@ glimpse(mpg)
 
 # Ex 1 
 
+ggplot(mpg,aes(x = cty, y = hwy)) + 
+  geom_point() 
+
+ggsave("plots/hwy_vs_city_insufficient.png")
+
 # Ex 2 plus some notes
 # Construct a scatterplot of `hwy` versus `cty` using the `mpg` dataset. What is the problem with this 
 # plot? How could you improve it?
@@ -50,7 +55,24 @@ mpg |> # cmd shift m
 ##  geom_smooth() 
 # variables go in aes 
 
-#Ex 4 
+#Ex 3: 
+
+ggplot(mpg, aes(x = cty, y = hwy, color = drv)) +
+  geom_point(alpha = 0.5) +   
+  labs(title = "Highway vs. City MPG, by Drive Type",
+       x = "City MPG",
+       y = "Highway MPG",
+       color = "Drive Type") 
+
+ggsave("plots/hwy_vs_city.png")
+
+ggplot(mpg,aes(x = cty, y = hwy)) + 
+  geom_point(color = "purple") +
+  facet_wrap(~drv, ncol = 3, nrow = 3, scales = "free")
+
+ggsave("plots/hwy_vs_city_w_drv.png")
+
+#Ex 4:
 
 #shape can only handle discrete variables
 ggplot(mpg, aes(x = cty, y = hwy, color = displ)) + 
@@ -89,8 +111,10 @@ diamonds |>
 
 #Case Study
 
+# univariate
 # bar plot of distribution of users who send messages 
-p1 <- tinder_data |> 
+
+tinder_data |> 
   filter(!is.na(user_gender)) |>
   ggplot(aes(x = user_gender,
              fill = messages_sent > 0)) + 
@@ -98,9 +122,55 @@ p1 <- tinder_data |>
   labs(
     x = "Gender", 
     y = "Proportion", 
-    title = "Proportion of Users who Sent Messages, by Gender"
+    title = "Proportion of Users who Sent Messages, by Gender",
+    fill = "User Sent Messages?"
   ) +
   theme_bw()
 
-  #set horizontal adjust to .5 to change the title position using theme()
-ggsave("plots/bar_gender_sent.png", plot = p1)
+#set horizontal adjust to .5 to change the title position using theme()
+ggsave("plots/bar_gender_sent.png") 
+
+#bivariate 
+
+tinder_data |>
+  ggplot(aes(x = messages_sent, y = messages_received)) +
+  geom_point(alpha = 0.3) +
+  geom_abline(color = "pink") +
+  coord_fixed() +
+  labs(title = "Rel. Btwn Messages Sent and Messages Received", 
+       x = "Messages Sent", 
+       y = "Messages Received") 
+
+ggsave("plots/rel_btwn_sent_vs_received.png")
+
+
+#multivariate 
+
+tinder_data |>
+  ggplot(aes(x=messages_sent, y = messages_received, color = user_gender)) +
+  geom_point(alpha = 0.5) + 
+  geom_abline() + 
+  coord_fixed() + 
+  facet_wrap(~user_gender, ncol=3) +
+  labs(title = "Messages Sent vs. Received, by Gender", 
+       x = "Messages Sent", 
+       y = "Messages Received", 
+       color = "Gender") 
+
+ggsave("plots/gender_sent_vs_received.png") 
+
+#Extra Exercise: 
+
+tinder_data |>
+  ggplot(aes(x = messages_sent, y = messages_received, color = user_gender)) +
+  geom_point(alpha = 0.25) +
+  geom_abline() +
+  coord_fixed() +
+  labs(title = "Messages Sent vs. Received by Gender",
+       x = "Messages Sent",
+       y = "Messages Received",
+       color = "Gender") +
+  theme_gdocs()   
+
+ggsave("plots/sent_vs_received_gdocs_theme.png")
+

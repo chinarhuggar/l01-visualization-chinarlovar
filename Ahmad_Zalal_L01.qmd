@@ -84,14 +84,13 @@ Construct a scatterplot of `hwy` versus `cty` using the `mpg` dataset. What is t
 ## Solution
 
 ```{r}
-ggplot(mpg,aes(x = cty, y = hwy)) + 
-  geom_point()
+#| echo: false
 
+knitr::include_graphics("plots/hwy_vs_city_insufficient.png")
 ```
 
-A problem we have with this plot is it isn't very
+A problem we have with this plot is the data can clump at certain points, i.e. for this example, there are several data points that have the same cty and hwy points, but we wouldn't know due to this plot's inability to represent frequency. We can improve it in a few ways, one being the use of alpha to make the transparency of the points depend on the frequency of the point, where the less frequent points are lighter and the more frequent points are darker. 
 
-## 
 :::
 
 ### Exercise 3
@@ -102,8 +101,9 @@ Construct a scatterplot of `hwy` versus `cty` with the color of the points mappe
 ## Solution
 
 ```{r}
-ggplot(mpg,aes(x = cty, y = hwy, color = drv)) + 
-  geom_point()
+#| echo: false
+
+knitr::include_graphics("plots/hwy_vs_city.png")
 ```
 
 :::
@@ -114,9 +114,9 @@ Now construct a second scatterplot of `hwy` versus `cty`, but this time set the 
 ## Solution
 
 ```{r}
-ggplot(mpg,aes(x = cty, y = hwy)) + 
-  geom_point(color = "purple") +
-  facet_wrap(vars(drv), nrow = 3, ncol = 3)
+#| echo: false
+
+knitr::include_graphics("plots/hwy_vs_city_w_drv.png")
 ```
 
 :::
@@ -127,7 +127,7 @@ What are the advantages to using faceting instead of the color aesthetic? What a
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+An advantage of using faceting instead of color aesthetic is that faceting separates groups into their individual plots, making the data less jumbled and obfuscated from potential overlapping. However, a disadvantage of using faceting is that if we are working with a limited space, as we are with this example, too many plots can make it difficult to see them, defeating the whole purpose of making the data more easy to read/interpret. When working with a larger dataset, it's likely better to use faceting to separate the data into readable plots as too much data can clash on a single color plot with just the color aesthetic. Overall, you should use faceting if there is a significant amount of data points and if you want to analyze data by category.
 
 :::
 
@@ -247,16 +247,35 @@ This dataset was provided by [Swipestats.io](https://www.swipestats.io/).
 ::: {.callout-tip icon="false"}
 ## Solution
 
-We are going to answer the question in complete sentecnes and use graphics to support our reasoning. @fig-bar1 shows us blah blah blah 
+ @fig-bar1 depicts the proportion, by gender, of how many sent messages versus how many didn't. This data helps us take into account how many users didn't use the messaging feature on the app, which in turn helps us put our data into perspective. We can see that around 80% of women sent messages, while 75% of men did.
 
 ```{r}
 #| label: fig-bar1
-#| fig-cap: This is a caption
+#| fig-cap: Bar plot of proportion of those who sent messages and those who didn't, by gender.
 #| echo: false
 
 knitr::include_graphics("plots/bar_gender_sent.png")
+``` 
+
+Below is @fig-line1, which depics the relationship between messages sent and messages received for all users. From the data plot, we can see that there is a close to 1:1 ratio between messages sent and messages received, where one can interpret that sending more messages can lead to a greater chance of receiving a message.
+ 
+```{r}
+#| label: fig-line1
+#| fig-cap: Scatterplot of the relationship between messages sent and received.
+#| echo: false
+
+knitr::include_graphics("plots/rel_btwn_sent_vs_received.png")
 ```
-#making plot here
+
+For an even deeper analysis, we have @fig-line2, which separates the data from @fig-line1 by gender. This can help us determine if there is a difference in the message sent vs. message analysis when analyzed by gender individually. By doing so, we see that men tend to not experience the previous interpretation of more messages sent leads to more messages received as much as women, and that women tend to receive more messages than they send. Based on this, we can see that one's experience on Tinder may vary due to their gender.
+```{r}
+#| label: fig-line2
+#| fig-cap: Analyzing messages sent vs messages received by gender.
+#| echo: false
+
+knitr::include_graphics("plots/gender_sent_vs_received.png")
+```
+
 :::
 
 ## Graduate Challenge
@@ -270,11 +289,19 @@ Recreate the following graphic:
 - alpha = 0.25
 - theme is with Google Docs Chart from [ggthemes package](https://jrnold.github.io/ggthemes/reference/index.html).
 
+
 Why might your graph not match the example exactly? What could we do to ensure our graphs were identical?
 
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+The graph @fid-doc1 doesn't match the example exactly
+```{r}
+#| label: fig-doc1
+#| fig-cap: Challenge Testing
+#| echo: false
+
+knitr::include_graphics("plots/sent_vs_received_gdocs_theme.png")
+```
 
 :::
