@@ -208,7 +208,14 @@ Construct a barplot of `cut` and include `fill = carat > 0.7` as an aesthetic ma
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+diamonds |> 
+  ggplot(aes(x=cut, fill = carat > 0.7)) +
+  geom_bar() +
+  labs(fill = "Above 0.7", title = "How Many Diamonds Are Above 0.7 Carats, Per Cut Class", x = "Cut", y = "Count")
+```
+
+By mapping the fill to carat > 0.7 we are able to visualize for each cut the proportion of how many diamonds are above a carat of 0.7 and how many are below. For instance, the visualization shows us that more than half of the diamonds in the ideal cut are below a carat of 0.7.
 
 :::
 
