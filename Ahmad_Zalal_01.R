@@ -17,16 +17,14 @@ glimpse(mpg)
 # character: any word/description/string 
 # factor: string with pre-set levels
 
-# Ex 1 
+# Ex 2 
 
 ggplot(mpg,aes(x = cty, y = hwy)) + 
   geom_point() 
 
 ggsave("plots/hwy_vs_city_insufficient.png")
 
-# Ex 2 plus some notes
-# Construct a scatterplot of `hwy` versus `cty` using the `mpg` dataset. What is the problem with this 
-# plot? How could you improve it?
+# Ex 3 plus some notes
 # scatterplot language is y by x 
 
 ## overplotting can be solved with geom_jitter or alpha 
@@ -55,7 +53,7 @@ mpg |> # cmd shift m
 ##  geom_smooth() 
 # variables go in aes 
 
-#Ex 3: 
+#Ex 3 (final): 
 
 ggplot(mpg, aes(x = cty, y = hwy, color = drv)) +
   geom_point(alpha = 0.5) +   
@@ -75,19 +73,18 @@ ggsave("plots/hwy_vs_city_w_drv.png")
 #Ex 4:
 
 #shape can only handle discrete variables
+
 ggplot(mpg, aes(x = cty, y = hwy, color = displ)) + 
-  geom_point()
+  geom_point() 
+ggsave("plots/hwy_cty_color.png")
 
 ggplot(mpg, aes(x = cty, y = hwy, size = displ)) + 
-  geom_point()
-# alt formatting 
-ggplot(mpg, 
-  aes(x =cty,
-      y= hwy, 
-      shape = cyl
-      )
-  ) +
-  geom_smooth()
+  geom_point() 
+ggsave("plots/hwy_cty_size.png")
+
+ggplot(mpg, aes(x = cty, y = hwy, shape = class)) + 
+  geom_point() 
+ggsave("plots/hwy_cty_shape.png")
 
 
 #Ex 5: 
@@ -95,7 +92,9 @@ ggplot(mpg,
 diamonds |>
 ggplot(aes(x=carat)) +
   geom_histogram(fill = "skyblue",binwidth = .05) +
-  labs(y = NULL, caption = "Source: ggplot2 package") 
+  labs(title = "Distribution Across Diamond Carat", y = NULL, caption = "Source: ggplot2 package") 
+
+ggsave("plots/carat_diamonds_binwidth.png")
 
 #Ex 6: 
   
@@ -103,13 +102,33 @@ diamonds |>
   ggplot(aes(x=carat, y = cut)) +
   geom_jitter()
 
+#1
+ggplot(diamonds, aes(x = cut, y = carat)) +
+  geom_boxplot(fill = "skyblue", alpha = 0.35) +
+  labs(title = "Relationship Between Carat and Cut", subtitle = "(Box)", x = "Cut", y = "Carat") 
+
+ggsave("plots/bar_carat_cut.png")
+
+#2 
+ggplot(diamonds, aes(x = cut, y = carat)) +
+  geom_jitter(color = "indianred2", width = .2) +
+  labs(title = "Relationship Between Carat and Cut", subtitle = "(Jitter)", x = "Cut", y = "Carat") 
+
+ggsave("plots/jitter_carat_cut.png")
+
+
 #Ex 7: 
 
 diamonds |> 
   ggplot(aes(x=cut, fill = carat > 0.7)) +
-  geom_bar()
+  geom_bar() +
+  labs(fill = "Above 0.7 Carats", 
+       title = "How Many Diamonds Are Above 0.7 Carats, Per Cut Class", 
+       x = "Cut", y = "Count") 
 
-#Case Study
+ggsave("plots/above_0.7_carats.png")
+
+# Case Study
 
 # univariate
 # bar plot of distribution of users who send messages 
@@ -149,7 +168,7 @@ ggsave("plots/rel_btwn_sent_vs_received.png")
 tinder_data |>
   ggplot(aes(x=messages_sent, y = messages_received, color = user_gender)) +
   geom_point(alpha = 0.5) + 
-  geom_abline() + 
+  geom_abline(color = "purple4") + 
   coord_fixed() + 
   facet_wrap(~user_gender, ncol=3) +
   labs(title = "Messages Sent vs. Received, by Gender", 
@@ -161,16 +180,26 @@ ggsave("plots/gender_sent_vs_received.png")
 
 #Extra Exercise: 
 
-tinder_data |>
-  ggplot(aes(x = messages_sent, y = messages_received, color = user_gender)) +
-  geom_point(alpha = 0.25) +
-  geom_abline() +
-  coord_fixed() +
-  labs(title = "Messages Sent vs. Received by Gender",
-       x = "Messages Sent",
-       y = "Messages Received",
-       color = "Gender") +
-  theme_gdocs()   
+#stretched vertically
+mpg |>
+  ggplot(aes(x = hwy, y = class)) +
+  geom_boxplot() +
+  geom_jitter(alpha = 0.25) +
+  theme_gdocs() +
+  labs(x = "Highway MPG",
+       y = "Vehicle Class")
 
-ggsave("plots/sent_vs_received_gdocs_theme.png")
+ggsave("plots/vehicle_class_vs_hwy_mpg_gdocs_theme_stretched.png")
 
+#identical
+
+mpg |>
+  ggplot(aes(x = hwy, y = class)) +
+  geom_boxplot() +
+  geom_jitter(alpha = 0.25) +
+  theme_gdocs() +
+  coord_fixed(ratio = 4) +
+  labs(x = "Highway MPG",
+       y = "Vehicle Class")
+
+ggsave("plots/vehicle_class_vs_hwy_mpg_gdocs_theme_identical.png")

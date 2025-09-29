@@ -29,10 +29,6 @@ citation-location: margin
 
 :::
 
-::: callout-warning
-Make sure your solutions are clearly indicated and that your document is neatly formatted. 
-:::
-
 ## Overview
 
 The goal of this lab is to start building the skills to explore data through visualization using the `ggplot2` package in R (member of the `tidyverse`). Students will also learn to access and utilize R documentation.
@@ -72,7 +68,7 @@ There are 3 particularly important components to our template for building a gra
 ::: {.callout-tip icon="false"}
 ## Solution
   A geom is the geometrical object that a plot uses to represent the data we have.
-  An aesthetic mapping is a visual aesthetic of our ggplot; we use them to modify how our data is shown aesthetically.
+  An aesthetic mapping is controls how variables in the data are mapped to visual properties of the geom; we use them to modify how our data is shown aesthetically.
 
 :::
 
@@ -127,7 +123,7 @@ What are the advantages to using faceting instead of the color aesthetic? What a
 ::: {.callout-tip icon="false"}
 ## Solution
 
-An advantage of using faceting instead of color aesthetic is that faceting separates groups into their individual plots, making the data less jumbled and obfuscated from potential overlapping. However, a disadvantage of using faceting is that if we are working with a limited space, as we are with this example, too many plots can make it difficult to see them, defeating the whole purpose of making the data more easy to read/interpret. When working with a larger dataset, it's likely better to use faceting to separate the data into readable plots as too much data can clash on a single color plot with just the color aesthetic. Overall, you should use faceting if there is a significant amount of data points and if you want to analyze data by category.
+An advantage of using faceting instead of color aesthetic is that faceting separates groups into their individual plots, making the data less jumbled and obfuscated from potential overlapping. However, a disadvantage of using faceting is that if we are working with a limited space, as we are with this example, too many plots can make it difficult to see them, defeating the whole purpose of making the data more easy to read/interpret. When working with a larger dataset, it's likely better to use faceting to separate the data into readable plots as too much data can clash on a single color plot with just the color aesthetic. Overall, you should use faceting if there is a significant amount of data points and if you want to analyze data by category. Color would be a better option if you want to compare several groups in one plot.
 
 :::
 
@@ -139,19 +135,21 @@ Construct a scatterplot of `hwy` vs `cty` with a third numerical variable being 
 ## Solution
 
 ```{r}
-# map to shape
-ggplot(mpg, aes(x = cty, y = hwy, color = displ)) + 
-  geom_point()
+#| echo: false
+
+knitr::include_graphics("plots/hwy_cty_color.png")
 ```
 
 ```{r}
-ggplot(mpg, aes(x = cty, y = hwy, size = displ)) + 
-  geom_point()
+#| echo: false
+
+knitr::include_graphics("plots/hwy_cty_size.png")
 ```
 
 ```{r}
-ggplot(mpg, aes(x = cty, y = hwy, shape = class)) + 
-  geom_point()
+#| echo: false
+
+knitr::include_graphics("plots/hwy_cty_shape.png")
 ```
 :::
 
@@ -160,7 +158,7 @@ How do the aesthetics behave differently for categorical versus numerical variab
 ::: {.callout-tip icon="false"}
 ## Solution
 
-For categorical variables, you can use shape because you do not need to represent a continuous range of values, just only a select few that are categories, as the name suggests. These are different classes of our data, which have no data between them, i.e. no gradual change between the classes. For numerical, you can use color and size as these can represent a gradient/gradual change. Any color has a gradient from its lightest hue to its darkest shade, so a color can use a gradual change between its shades to represent the change of data regarding a specific numerical variable.
+For categorical variables, you can use shape because you do not need to represent a continuous range of values, just only a select few that are categories, as the name suggests. These are different classes of our data, which have no data between them, i.e. no gradual change between the classes. For numerical, you can use color and size as these can represent a gradient/gradual change. Any color has a gradient from its lightest hue to its darkest shade, so a color can use a gradual change between its shades to represent the change of data regarding a specific numerical variable. For size, you can use it for numerical representation because shifting from bigger points to smaller points can signify a gradual change in data.
 
 :::
 
@@ -172,10 +170,9 @@ Construct a histogram of the `carat` variable in the `diamonds` dataset. Adjust 
 ## Solution
 
 ```{r}
-diamonds |>
-ggplot(aes(x=carat)) +
-  geom_histogram(fill = "skyblue",binwidth = .05) +
-  labs(y = NULL, caption = "Source: ggplot2 package") 
+#| echo: false
+
+knitr::include_graphics("plots/carat_diamonds_binwidth.png")
 ```
 
 :::
@@ -188,15 +185,15 @@ Construct 2 appropriate graphics to show the relationship between `carat` and `c
 ## Solution
 
 ```{r}
-ggplot(diamonds, aes(x = cut, y = carat)) +
-  geom_boxplot(fill = "skyblue", alpha = 0.7) +
-  labs(title = "Carat by Cut", subtitle = "(Box)", x = "Cut", y = "Carat")
+#| echo: false
+
+knitr::include_graphics("plots/bar_carat_cut.png")
 ```
 
 ```{r}
-ggplot(diamonds, aes(x = cut, y = carat)) +
-  geom_jitter(color = "indianred2", width = .2) +
-  labs(title = "Carat by Cut", subtitle = "(Jitter)", x = "Cut", y = "Carat")
+#| echo: false
+
+knitr::include_graphics("plots/jitter_carat_cut.png")
 ```
 
 :::
@@ -209,10 +206,9 @@ Construct a barplot of `cut` and include `fill = carat > 0.7` as an aesthetic ma
 ## Solution
 
 ```{r}
-diamonds |> 
-  ggplot(aes(x=cut, fill = carat > 0.7)) +
-  geom_bar() +
-  labs(fill = "Above 0.7 Carats", title = "How Many Diamonds Are Above 0.7 Carats, Per Cut Class", x = "Cut", y = "Count")
+#| echo: false
+
+knitr::include_graphics("plots/above_0.7_carats.png")
 ```
 
 By mapping the fill to carat > 0.7 we are able to visualize for each cut the proportion of how many diamonds are above a carat of 0.7 and how many are below. For instance, the visualization shows us that more than half of the diamonds in the ideal cut are below a carat of 0.7.
@@ -226,7 +222,8 @@ When would you use `facet_grid()` versus `facet_wrap()`? When using `facet_grid(
 ::: {.callout-tip icon="false"}
 ## Solution
 
-You would use facet_grid() when you want to compare the combinations of two categorical variables and you would use facet_wrap() when you don't want the empty grid plots to be shown.
+You would use facet_grid() when you want to compare the combinations of two categorical variables and you would use facet_wrap() when you want to facet on a single variable with multiple categories. The above practice is suggested because putting the variable with more categories in the columns prevents the plot from being vertically stretched. Additionally, this practice makes each facet taller, resulting in more readable axis labels, and squished vertical aesthetics.
+
 :::
 
 ## Case Study
@@ -247,7 +244,7 @@ This dataset was provided by [Swipestats.io](https://www.swipestats.io/).
 ::: {.callout-tip icon="false"}
 ## Solution
 
- @fig-bar1 depicts the proportion, by gender, of how many sent messages versus how many didn't. This data helps us take into account how many users didn't use the messaging feature on the app, which in turn helps us put our data into perspective. We can see that around 80% of women sent messages, while 75% of men did.
+@fig-bar1 depicts the proportion, by gender, of how many sent messages versus how many didn't. This data helps us take into account how many users didn't use the messaging feature on the app, which in turn helps us put our data into perspective. We can see that around 80% of women sent messages, while 75% of men did.
 
 ```{r}
 #| label: fig-bar1
@@ -257,7 +254,7 @@ This dataset was provided by [Swipestats.io](https://www.swipestats.io/).
 knitr::include_graphics("plots/bar_gender_sent.png")
 ``` 
 
-Below is @fig-line1, which depics the relationship between messages sent and messages received for all users. From the data plot, we can see that there is a close to 1:1 ratio between messages sent and messages received, where one can interpret that sending more messages can lead to a greater chance of receiving a message.
+Below is @fig-line1, which depicts the relationship between messages sent and messages received for all users. From the data plot, we can see that there is a close to 1:1 ratio between messages sent and messages received, where one can interpret that sending more messages can lead to a greater chance of receiving messages.
  
 ```{r}
 #| label: fig-line1
@@ -276,6 +273,7 @@ For an even deeper analysis, we have @fig-line2, which separates the data from @
 knitr::include_graphics("plots/gender_sent_vs_received.png")
 ```
 
+Based on the three figures created from given data, we can conclude that there is a relationship between messages sent and messages received, which is that a user that sends messages often also receives messages almost just as often. However, when analyzing data separated by gender, one may notice that this relationship can vary based on gender. With the data from female users, we see that they tend to receive messages more often than they send them, and with the data from male users, we see that they tend to receive messages less often than they send them. To reiterate from the previous paragraph, our data and plots of them show that there is a positive, virtually linear relationship between the amount of messages you send and the amount you receive, and that this relationship can vary on the user's gender.
 :::
 
 ## Graduate Challenge
@@ -295,13 +293,22 @@ Why might your graph not match the example exactly? What could we do to ensure o
 ::: {.callout-tip icon="false"}
 ## Solution
 
-The graph @fid-doc1 doesn't match the example exactly
+The graph below doesn't match the example exactly because it's vertically stretched because the code doesn't account for vertical aesthetics. RStudio might have a predesignated aspect ratio for images, or it could be because ggsave has a default size. We can try to change the ggsave size to ensure the graph looks the same as the provided image, or we can use coord_fixed() to change the ratio to a similar graph in the aforementioned image. I chose to use coord_fixed() and changed the ratio to 4.
+
 ```{r}
 #| label: fig-doc1
-#| fig-cap: Challenge Testing
+#| fig-cap: Unchanged, stretched version
 #| echo: false
 
-knitr::include_graphics("plots/sent_vs_received_gdocs_theme.png")
+knitr::include_graphics("plots/vehicle_class_vs_hwy_mpg_gdocs_theme_stretched.png")
+```
+
+```{r}
+#| label: fig-doc2
+#| fig-cap: Identical version
+#| echo: false
+
+knitr::include_graphics("plots/vehicle_class_vs_hwy_mpg_gdocs_theme_identical.png")
 ```
 
 :::
